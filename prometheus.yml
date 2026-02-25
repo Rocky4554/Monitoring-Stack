@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  # ── Codex Platform (Spring Boot) ──
+  - job_name: 'codex-platform'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['codex-app:8080']
+
+  # ── Payment Service (Node.js) ── (example)
+  # - job_name: 'payment-service'
+  #   metrics_path: '/metrics'
+  #   static_configs:
+  #     - targets: ['payment-app:3001']
+
+  # ── Analytics Service (Python) ── (example)
+  # - job_name: 'analytics-service'
+  #   metrics_path: '/metrics'
+  #   static_configs:
+  #     - targets: ['analytics-app:5000']
