@@ -734,6 +734,13 @@ hikaricp_connections_active{job="codex-platform"}
 | 9090 | Prometheus | ❌ Never |
 | 3100 | Loki | ❌ Never |
 
+> [!IMPORTANT]
+> **AWS CIDR Block Format for Single IPs**
+> When adding a specific IP address in AWS Security Groups (like your home IP for Grafana or an App Server's IP for Loki), you **must** append `/32` to the end of the IP address. 
+> 
+> *   **Incorrect:** `13.233.87.132` (AWS will throw a "CIDR block" error)
+> *   **Correct:** `13.233.87.132/32` (The `/32` tells AWS "this exact single IP address only")
+
 ---
 
 ## Maintenance Commands
