@@ -19,6 +19,7 @@ services:
 
   loki:
     image: grafana/loki:2.9.4
+    user: "0"
     container_name: loki
     restart: always
     command: -config.file=/etc/loki/local-config.yaml
