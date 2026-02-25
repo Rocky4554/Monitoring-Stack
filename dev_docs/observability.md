@@ -283,7 +283,13 @@ Each app bundles its own **Promtail sidecar** for logs and joins the `monitoring
 
 ### Understanding the Loki Push URL (`loki-url`)
 
-When configuring Docker or Promtail to send logs to Loki, you need to provide the `loki-url`. This is the exact API endpoint where your app will POST its logs. The exact URL depends on where your app is running relative to the Monitoring Stack:
+When configuring Docker or Promtail to send logs to Loki, you need to provide the `loki-url`. This is the exact API endpoint where your app will POST its logs. 
+
+> [!NOTE]
+> **Where does `/loki/api/v1/push` come from?**
+> This path is **built into Loki's source code**. You won't find it defined in your `loki-config.yaml`. Just like a database expects connections on a specific port, Loki is hardcoded to listen for incoming log streams at the `/loki/api/v1/push` HTTP endpoint.
+
+The exact URL depends on where your app is running relative to the Monitoring Stack:
 
 #### Scenario 1: App runs in Docker on the SAME EC2 instance (Recommended)
 If your app's container joins the `monitoring` network defined in `docker-compose.monitoring.yml`, Docker's internal DNS handles the connection. 
